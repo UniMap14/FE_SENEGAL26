@@ -21,22 +21,29 @@ depuis l'admin.
 
 ## Installation
 
+Depuis la racine du dossier téléchargé, entrer d'abord dans le dossier du projet :
+
+```powershell
+cd .\feghana_project
+```
+
 ```bash
-python3 -m venv venv
+python -m venv venv
 source venv/bin/activate          # sous Windows (PowerShell) : venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-python3 manage.py migrate
+python manage.py migrate
 ```
 
 La base `db.sqlite3` fournie contient déjà tout le contenu actuel du site
 (guides, ressources, événements, équipe, galerie...) — `migrate` applique
 seulement les éventuelles migrations en attente, il n'écrase rien.
 
-Pour créer ton propre compte administrateur :
+Pour créer le compte administrateur souhaité, la commande demande le mot de passe
+de façon interactive :
 
 ```bash
-python3 manage.py createsuperuser
+python manage.py createsuperuser --username mouhamed --email mouhameddiaw819@gmail.com
 ```
 
 ## Recharger des données de démonstration (optionnel)
@@ -46,23 +53,22 @@ Le script `seed_demo_data.py` peut recréer le contenu de démonstration de base
 `get_or_create`-safe : le relancer ne duplique rien.
 
 ```bash
-python3 manage.py shell < seed_demo_data.py
+python manage.py shell < seed_demo_data.py
 ```
 
 ## Lancer le serveur de développement
 
 ```bash
-python3 manage.py runserver
+python manage.py runserver
 ```
 
 - Site : http://127.0.0.1:8000/
 - Admin : http://127.0.0.1:8000/admin/
 
-**Identifiants admin de démo créés pendant le développement :**
-- utilisateur : `admin`
-- mot de passe : `admin12345`
-
-⚠️ Change ce mot de passe (ou recrée un superuser) avant tout déploiement réel.
+Ne réutilise pas un mot de passe de démonstration ou facile à deviner (par exemple
+`1234`), surtout sur un site public. Pour remplacer le mot de passe d'un compte
+existant, lance `python manage.py changepassword mouhamed` et choisis un mot de
+passe long et unique. N'enregistre jamais de mot de passe dans le dépôt.
 
 ## Gérer le contenu
 

@@ -1,5 +1,5 @@
 {% load static %}
-<div class="hero-slider">
+<div class="hero-slider" role="region" aria-label="Photos du programme">
     {% for img in hero_images %}
         <div class="hero-slide{% if forloop.first %} active{% endif %}" style="background-image:url('{% static img %}');"></div>
     {% endfor %}
