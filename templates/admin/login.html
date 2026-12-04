@@ -24,9 +24,9 @@
 <div id="content-main">
   <div class="login-card">
     <div class="login-brand">
-      <span class="login-brand-mark">FE</span>
+      <img class="login-brand-logo" src="{% static 'img/site-logo.png' %}" alt="Logo FE_SENEGAL">
       <h1>FE_SENEGAL</h1>
-      <p>Administration du site</p>
+      <p>Connectez-vous pour gérer le site</p>
     </div>
     <form action="{{ app_path }}" method="post" id="login-form">
       {% csrf_token %}
