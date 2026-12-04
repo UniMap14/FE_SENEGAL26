@@ -116,3 +116,19 @@ redémarrer l'application (sinon l'admin s'affiche sans style).
 sert déjà `/media/`, définir `DJANGO_SERVE_MEDIA=False`
 - Utiliser une vraie base de données (PostgreSQL recommandé) plutôt que SQLite,
   et à ce moment-là retirer `db.sqlite3` du suivi Git (voir `.gitignore`)
+
+## Variables minimales pour éviter les erreurs 403 sur l'administration
+
+```powershell
+$env:DJANGO_SECRET_KEY="cle-secrete-longue-generee-auparavant"
+$env:DJANGO_DEBUG="False"
+$env:DJANGO_ALLOWED_HOSTS="monsite.sn,www.monsite.sn"
+$env:DJANGO_CSRF_TRUSTED_ORIGINS="https://monsite.sn,https://www.monsite.sn"
+$env:DJANGO_BEHIND_PROXY="True"
+python manage.py check --deploy
+```
+
+`DJANGO_ALLOWED_HOSTS` doit contenir exactement les noms de domaine utilisés dans
+l'adresse du navigateur, sans `https://` ni chemin. Les origines CSRF doivent
+commencer par `https://`. Si le serveur est derrière un proxy HTTPS, conserve
+`DJANGO_BEHIND_PROXY=True`.

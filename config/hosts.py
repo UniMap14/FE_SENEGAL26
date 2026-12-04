@@ -19,7 +19,16 @@ def trusted_origins_from_hosts(hosts):
         host = (host or "").strip()
         if not host or host in _LOCAL or _IP.match(host):
             continue
-        origin = f"https://*{host}" if host.startswith(".") else f"https://{host}"
-        if origin not in origins:
-            origins.append(origin)
+        candidates = []
+        if host.startswith("."):
+            candidates.append(f"https://*{host}")
+        else:
+            candidates.append(f"https://{host}")
+            if host.startswith("www."):
+                candidates.append(f"https://{host[4:]}")
+            else:
+                candidates.append(f"https://www.{host}")
+        for origin in candidates:
+            if origin not in origins:
+                origins.append(origin)
     return origins
