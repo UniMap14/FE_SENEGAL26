@@ -508,6 +508,8 @@ table.styled th { background: var(--gray-bg); font-weight: 700; color: var(--nav
     padding: 40px;
 }
 .lightbox:target { display: flex; }
+.lightbox.is-closed { display: none; }
+.lightbox.is-open { display: flex; }
 .lightbox-overlay {
     position: absolute;
     inset: 0;
