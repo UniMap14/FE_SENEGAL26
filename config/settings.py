@@ -15,10 +15,15 @@ import os
 
 from django.core.exceptions import ImproperlyConfigured
 
+from .env import load_env_file
 from .hosts import trusted_origins_from_hosts
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Variables de production lues depuis le fichier `.env` à la racine du projet
+# (absent en local : les valeurs par défaut ci-dessous s'appliquent).
+load_env_file(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -190,7 +195,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+# Sur le serveur UIDT, Apache intercepte /static/ (dossier source, sans l'admin) :
+# DJANGO_STATIC_URL=/assets/ fait passer les fichiers statiques par WhiteNoise.
+STATIC_URL = os.environ.get("DJANGO_STATIC_URL", "static/")
 STATICFILES_DIRS = [BASE_DIR / 'static']
 # Dossier où `python manage.py collectstatic` rassemble tous les fichiers statiques
 # (CSS de l'admin, CSS/JS/images du site). WhiteNoise les sert ensuite en production.

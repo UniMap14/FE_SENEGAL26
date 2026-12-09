@@ -68,3 +68,33 @@ class SecurityHeaderTests(TestCase):
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertEqual(response["Permissions-Policy"], "camera=(), microphone=(), geolocation=()")
         self.assertEqual(response["Cross-Origin-Opener-Policy"], "same-origin")
+
+
+class EnvFileTests(SimpleTestCase):
+    def test_load_env_file(self):
+        import os
+        import tempfile
+        from pathlib import Path
+
+        from .env import load_env_file
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / ".env"
+            path.write_text(
+                "# commentaire\nFE_TEST_A=valeur=avec=egal\nexport FE_TEST_B='cite'\nFE_TEST_C=nouveau\n\n",
+                encoding="utf-8",
+            )
+            os.environ["FE_TEST_C"] = "deja-defini"
+            try:
+                load_env_file(path)
+                self.assertEqual(os.environ["FE_TEST_A"], "valeur=avec=egal")
+                self.assertEqual(os.environ["FE_TEST_B"], "cite")
+                self.assertEqual(os.environ["FE_TEST_C"], "deja-defini")
+            finally:
+                for key in ("FE_TEST_A", "FE_TEST_B", "FE_TEST_C"):
+                    os.environ.pop(key, None)
+
+    def test_missing_file_is_ignored(self):
+        from .env import load_env_file
+
+        load_env_file("/chemin/inexistant/.env")
